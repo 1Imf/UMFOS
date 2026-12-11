@@ -1,0 +1,1 @@
+//std functions, like stdlib but for this OS

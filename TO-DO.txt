@@ -1,0 +1,18 @@
+>>>TO DO list<<<
+
+-Que el '\n' funcione
+-El cursor se mueva (probado)
+-tabla idt
+-interrupciones idt (la funcion "idt_cpu_handler")
+-reparar idt (parece fallar) <- declaré como ptr la tabla de direcciones de la IDT (así leía la etiqueta como el 1º elemento)
+-remapear PIC
+-cambiar ".s" a ".asm"
+-traducir a inglés
+
+>>hecho:)<<
+
+-seguir con el teclado
+
+!: cambiar las máscaras en modif_PIC según vaya implementando cosas
+
+-seguir :)
