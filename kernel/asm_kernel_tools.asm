@@ -5,6 +5,22 @@ global modif_PIC
 extern idt_cpu_handler
 global idt_dir_table
 
+global port_byte_in
+global port_byte_out
+
+port_byte_in:
+    xor eax, eax
+    mov dx, [esp + 4]
+    in al, dx
+    ret
+
+port_byte_out:
+    mov al, [esp + 8]
+    mov dx, [esp + 4]
+    out dx, al
+    ret
+
+
 enable_idt_entry:
     cli
     call enable_idt
@@ -43,8 +59,9 @@ modif_PIC:
     out dx, al
 
     ;IRQ Masks (1 -> disable the interruption which occupies that slot, that bit) (1 byte for each in total)
-    mov al, 0xff ;cambiar segun vaya creando las funciones correspondientes
+    mov al, 0xff ;slave ;cambiar segun vaya creando las funciones correspondientes
     out dx, al
+    mov al, 11111101b ;master
     mov dx, 0x21
     out dx, al
     ret

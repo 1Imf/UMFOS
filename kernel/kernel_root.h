@@ -15,6 +15,8 @@ int main();
 void enable_idt_entry(); //an asm function for entering the enable idt function (enable_idt) //funcion en asm que da comienzo a la que la hace
 struct idt_ptr * enable_idt(); //enables the IDT table
 void modif_PIC(); //remaps the PIC 
+uint8_t port_byte_in(uint16_t port);
+void port_byte_out(uint16_t port, uint8_t byte);
 
 //IDT
 struct idt_entry{

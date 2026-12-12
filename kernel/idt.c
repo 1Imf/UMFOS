@@ -22,18 +22,12 @@ struct idt_ptr * enable_idt(){
         idt_table[i].atributos = 0x8e; //the type (0x8 and 0xe concatenated): 1 (P) + 00 (Privilege level de kernel) + 0 (there is no storage segment) + 1110 (0xe, indicates that it is a 32-bit interrupt gate)
     }
     //PIC functions
-    /*
-    dir = (uint32_t *) {funciones nuevas};
-    for (int i = 0; i<32; i++){
-        dir  = (uint32_t) idt_dir_table[i];
-        idt_table[i].offset_h = dir & 0xffff;
-        idt_table[i].offset_l = (dir >> 16) & 0xffff;
-
-        idt_table[i].selector = 0x8;
-        idt_table[i].zero_reservado = 0;
-        idt_table[i].atributos = 0x8e;
-    }
-    */
+    dir = (uint32_t) PIC_handler_keyboard_entry;
+    idt_table[0x21].offset_l = dir & 0xffff;
+    idt_table[0x21].offset_h = (dir >> 16) & 0xffff;
+    idt_table[0x21].selector = 0x8;
+    idt_table[0x21].zero_reservado = 0;
+    idt_table[0x21].atributos = 0x8e;
     
     return &idt_p;
 }

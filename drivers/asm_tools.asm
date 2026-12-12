@@ -29,12 +29,17 @@ clear_screen_VGA:
 
 
 kprint_en_VGA: ;hacer inicio, comprobar \n con su scroll down y calcular su offset si sí, scroll down y lo de las letras normales
-    mov edx, [esp + 4]
-    mov eax, [esp + 12]
+    mov edx, [esp + 4] ;letter
+    mov eax, [esp + 12] ;offset
     shl eax, 1
 
     cmp dl, 10
     je .line_change
+    cmp dl, 8
+    je .backspace
+    cmp dl, 9
+    je .tabulator
+
     .check_scroll:
     cmp eax, 0xf9f ;el final esta en 0xb8000 + 0xf9f (3999 bytes)
     jb .no_scroll
@@ -43,7 +48,7 @@ kprint_en_VGA: ;hacer inicio, comprobar \n con su scroll down y calcular su offs
     jmp .check_scroll
 
     .no_scroll:
-    mov ecx, [esp + 8]
+    mov ecx, [esp + 8] ;color
     shl cx, 8
     mov cl, dl
     mov [eax + 0xb8000], cx
@@ -52,6 +57,31 @@ kprint_en_VGA: ;hacer inicio, comprobar \n con su scroll down y calcular su offs
     sub eax, [esp + 12]
     inc eax
     ret
+
+    .backspace:
+    test eax, eax
+    jz .return
+    mov word [eax + 0xb7ffe], 0x0720 ;fill the cell with ' ', 0xb8000 - 2 = 0xb7ffe
+    mov eax, -1 ;go back 1 cell
+
+
+    .return:
+    ret
+
+    .tabulator:
+    mov edx, eax ;offset in eax (in bytes, cells * 2)
+    shr eax, 1
+    and eax, 7
+    mov ecx, 8
+    sub ecx, eax ;how many cells to fill
+    mov eax, ecx
+
+    .tab_loop:
+    mov word [edx + 0xb8000], 0x0720
+    add edx, 2
+    loop .tab_loop
+    ret
+
 
     .line_change:
     mov ecx, 160
