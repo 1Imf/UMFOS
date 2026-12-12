@@ -9,10 +9,11 @@
 -cambiar ".s" a ".asm"
 -traducir a inglés
 -cambiar el nombre de la cuenta de github
+-seguir con el teclado
 
 >>hecho:)<<
 
--seguir con el teclado
+-seguir con lo siguiente, hacer que haga algo
 
 !: cambiar las máscaras en modif_PIC según vaya implementando cosas
 
