@@ -23,6 +23,8 @@ archivo_entrada = boot/kernel_entry.asm
 lugar_kernel = kernel
 archivo_idt = kernel/idt.c
 
+lugar_stdlib = kernel/lib/stdlib
+
 lugar_drivers = drivers
 
 all: $(Nombre)
@@ -38,10 +40,10 @@ $(lugar_temp)/boot.bin: $(archivo_boot)
 	$(Casm) -f bin $(archivo_boot) -o $(lugar_temp)/boot.bin
 
 
-$(lugar_temp)/kernel.bin: $(lugar_temp)/kernel_main.o $(lugar_temp)/kernel_entry.o $(lugar_temp)/asm_tools.o $(lugar_temp)/pantalla_con_VGA.o $(lugar_temp)/asm_kernel_tools.o $(lugar_temp)/idt.o $(lugar_temp)/asm_keyboard_tools.o $(lugar_temp)/keyboard_PS2.o
+$(lugar_temp)/kernel.bin: $(lugar_temp)/kernel_main.o $(lugar_temp)/kernel_entry.o $(lugar_temp)/asm_tools.o $(lugar_temp)/pantalla_con_VGA.o $(lugar_temp)/asm_kernel_tools.o $(lugar_temp)/idt.o $(lugar_temp)/asm_keyboard_tools.o $(lugar_temp)/keyboard_PS2.o $(lugar_temp)/str.o $(lugar_temp)/mem.o $(lugar_temp)/buf.o
 	$(Linker) $(LFlags) $(LFile) $(lugar_temp)/kernel_entry.o $(lugar_temp)/kernel_main.o $(lugar_temp)/asm_tools.o\
 	 $(lugar_temp)/pantalla_con_VGA.o $(lugar_temp)/asm_kernel_tools.o $(lugar_temp)/idt.o $(lugar_temp)/asm_keyboard_tools.o\
-	 $(lugar_temp)/keyboard_PS2.o -o $(lugar_temp)/kernel.bin
+	 $(lugar_temp)/keyboard_PS2.o $(lugar_temp)/str.o $(lugar_temp)/mem.o $(lugar_temp)/buf.o -o $(lugar_temp)/kernel.bin
 
 ############################
 $(lugar_temp)/kernel_entry.o: $(archivo_entrada)
@@ -69,6 +71,17 @@ $(lugar_temp)/pantalla_con_VGA.o: $(lugar_drivers)/pantalla_con_VGA.c
 $(lugar_temp)/keyboard_PS2.o: $(lugar_drivers)/keyboard_PS2.c
 	$(CC) $(CFlags) -c $(lugar_drivers)/keyboard_PS2.c -o $(lugar_temp)/keyboard_PS2.o
 
+###############################
+
+###STDLIB######################
+$(lugar_temp)/str.o: $(lugar_stdlib)/str.asm
+	$(Casm) -f elf32 $(lugar_stdlib)/str.asm -o $(lugar_temp)/str.o
+
+$(lugar_temp)/mem.o: $(lugar_stdlib)/mem.asm
+	$(Casm) -f elf32 $(lugar_stdlib)/mem.asm -o $(lugar_temp)/mem.o
+
+$(lugar_temp)/buf.o: $(lugar_stdlib)/buf.asm
+	$(Casm) -f elf32 $(lugar_stdlib)/buf.asm -o $(lugar_temp)/buf.o
 ###############################
 clean:
 	rm $(lugar_temp)/*

@@ -10,10 +10,13 @@
 -traducir a inglés
 -cambiar el nombre de la cuenta de github
 -seguir con el teclado
+-meter al Makefile y terminar la librería estandar
 
 >>hecho:)<<
 
--seguir con lo siguiente, hacer que haga algo
+-investigar los mov raros para mover muchísimos bytes (instrucciones SSE/AVX, instrucciones orientadas a cadenas (repne scasb) o procesamiento vectorial (SIMD/SSE2)), aprender de memcpy por ejemplo
+-usar eso de los mov raros en la librería estandar
+-seguir con lo siguiente, hacer que haga algo (miniShell)
 
 !: cambiar las máscaras en modif_PIC según vaya implementando cosas
 

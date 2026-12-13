@@ -1,5 +1,10 @@
 #include "./drivers_root.h"
 
+#if !defined(KEYBOARD_ES) && !defined(KEYBOARD_US)
+    #define KEYBOARD_ES
+#endif
+
+
 #ifdef KEYBOARD_US
 //A basic table with the translation of the scancodes (asked to AI (Gemnai) to make it)
 const char scancode_map[] = {

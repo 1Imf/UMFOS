@@ -2,12 +2,13 @@
 #ifndef DRIVERS
 #include "./../drivers/drivers_root.h" //drivers root
 #endif
+#ifndef STDLIB
+#include "./lib/stdlib.h"
+#endif
 
 #ifndef KERNEL
 #define KERNEL
 
-#define TRUE 1
-#define FALSE 0
 #include <stdint.h>
 
 //kernel functions

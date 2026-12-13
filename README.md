@@ -6,6 +6,7 @@ Directory's order:
 -boot: a 32-bit bootloader, a "hello world" ("hola mundo"), the GDT and the kernel entry file to call the main function
 -drivers: drivers like the screen or the key board
 -kernel: the kernel files
+    -> in kernel/lib/ there are allocated the libraries
 -potato: useless files...
 
 TO-DO list:
